@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "37493519736",
+    "project_id": "hisabbook-c5996",
+    "storage_bucket": "hisabbook-c5996.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:37493519736:android:6f0874e49767371beac48d",
+        "android_client_info": {
+          "package_name": "com.hisabbook.in"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAN9W1jPK849ZXprBLHMbWeHn18Z1ol0f8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
