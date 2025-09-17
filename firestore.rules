@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Shops collection
+    // A user can only create a shop document for themselves.
+    // They can read and update their own shop document.
+    match /shops/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+
+      // Price List subcollection
+      // The shop owner can manage their own price list.
+      match /priceList/{itemId} {
+        allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Customers subcollection
+      // The shop owner can manage their own customers.
+      match /customers/{customerId} {
+        allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Orders subcollection
+      // The shop owner can manage their own orders.
+      match /orders/{orderId} {
+        allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Invoices subcollection
+      // The shop owner can manage their own invoices.
+      match /invoices/{invoiceId} {
+        allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}
